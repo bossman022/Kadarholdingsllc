@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadar Holdings Deals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a private-bank portfolio statement for a two-person real estate firm
+   IDEA the quarterly statement a wealth manager mails a client: headline balance, allocation, holdings ledger
+   PICTURE the projected revenue figure with an allocation bar splitting it by deal
+   COLOUR evergreen #0d2b23 statement band, white paper, ink #0b1512, emerald #0f8a63 for money, brass #b08a4e for fine rules
+   TYPE Inter Tight 600/700 for figures and titles, Inter for text, tabular numbers throughout
+   LAYOUT band: balance left, allocation right; then holdings table full width; then deal cards in three columns; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1512);--ink:light-dark(#0b1512,#e9efec);--mute:light-dark(#5d6964,#93a39c);--line:light-dark(#e4e8e6,#1f2d28);--soft:light-dark(#f4f7f5,#101f1a);--card:light-dark(#ffffff,#0e1c17);--band:#0d2b23;--band2:#123a2f;--em:light-dark(#0f8a63,#3cc896);--brass:#b08a4e;--amber:#c98a12;--red:#c23b2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,.fig{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stmt{background:linear-gradient(160deg,var(--band) 0%,var(--band2) 100%);color:#eef4f1}
+.bar1{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid rgba(176,138,78,.45)}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;border-radius:8px;border:1.5px solid var(--brass);display:grid;place-items:center;font-family:"Inter Tight";font-weight:700;color:var(--brass);font-size:18px}
+.brand b{display:block;font-family:"Inter Tight";font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand span{font-size:14px;color:#a9bdb4}
+.hb{display:flex;gap:10px;flex-wrap:wrap}
+.gbtn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid rgba(238,244,241,.35);background:transparent;color:#eef4f1;font-weight:600;cursor:pointer}
+.gbtn:hover{background:rgba(255,255,255,.08)}
+.gbtn.pri{background:#eef4f1;color:var(--band);border-color:#eef4f1}
+.gbtn.pri:hover{background:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);padding-top:28px;align-items:start}
+.lbl{font-size:14px;color:#a9bdb4}
+.big{font-size:clamp(46px,6.4vw,76px);font-weight:700;margin:6px 0 10px;color:#fff}
+.chg{font-size:15px;color:#cfe0d8}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px;border-top:1px solid rgba(176,138,78,.45)}
+.subs div{padding:14px 12px 0 0}
+.subs b{display:block;font-family:"Inter Tight";font-size:clamp(20px,2.2vw,26px);font-weight:600;color:#fff}
+.subs span{font-size:13px;color:#a9bdb4}
+.alloc h2{font-size:17px;font-weight:600;color:#fff;margin-bottom:12px}
+.stack{display:flex;height:22px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.08);gap:2px}
+.stack i{display:block;height:100%}
+.leg{list-style:none;margin:16px 0 0;padding:0}
+.leg li{display:grid;grid-template-columns:14px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.leg li:last-child{border-bottom:0}
+.sw{width:12px;height:12px;border-radius:3px}
+.leg .a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#eef4f1}
+.leg .a small{color:#a9bdb4;margin-left:6px}
+.leg .v{font-family:"Inter Tight";font-weight:600;color:#fff}
+.leg .p{color:#a9bdb4;font-size:14px;width:3.2em;text-align:right}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.subs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.leg .p{display:none}.leg li{grid-template-columns:14px minmax(0,1fr) auto}}
+</style>
+<header class="band stmt">
+  <div class="wrap">
+    <div class="bar1">
+      <div class="brand"><div class="mark">K</div><div><b>Kadar Holdings LLC</b><span id="asof">Deal portfolio</span></div></div>
+      <div class="hb"><button class="gbtn pri" id="addBtn" type="button">+ Add deal</button><button class="gbtn" id="resetBtn" type="button">Reset</button></div>
+    </div>
+    <div class="hero">
+      <div>
+        <div class="lbl">Projected revenue</div>
+        <div class="big fig num" id="total">$0</div>
+        <div class="chg" id="chg"></div>
+        <div class="subs" id="subs"></div>
+      </div>
+      <div class="alloc">
+        <h2>Where the money comes from</h2>
+        <div class="stack" id="stack" aria-hidden="true"></div>
+        <ul class="leg" id="leg"></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.hold h2{font-size:26px;font-weight:700}
+.hh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.hh p{margin:0;color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:600;font-size:13px;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th.r,td.r{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--soft)}
+td .ad{font-weight:600}
+td .ct{display:block;font-size:13px;color:var(--mute)}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.pill.nov{border-color:color-mix(in srgb,var(--brass) 70%,transparent);color:var(--brass)}
+.pill.asg{border-color:color-mix(in srgb,var(--em) 60%,transparent);color:var(--em)}
+.seg{display:flex;gap:3px;margin-top:6px}
+.seg i{width:16px;height:5px;border-radius:2px;background:var(--line)}
+.seg i.on{background:var(--em)}
+.stg{font-size:14px;white-space:nowrap}
+td.pr{font-family:"Inter Tight";font-weight:700;font-size:17px;color:var(--em)}
+tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+tfoot td.pr{font-size:19px}
+@media(max-width:700px){
+ table{font-size:14px}
+ thead{display:none}
+ tbody tr,tfoot tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px 0;border-bottom:1px solid var(--line)}
+ tbody td,tfoot td{border:0;padding:3px 0}
+ tbody td.hide{display:none}
+ tbody td.pr{grid-row:1;grid-column:2;text-align:right}
+ tbody td:first-child{grid-column:1}
+ tfoot td.hide{display:none}
+}
+</style>
+<section class="band hold">
+  <div class="wrap">
+    <div class="hh"><h2>Holdings</h2><p>Tap any deal to edit it</p></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Property</th><th>Exit</th><th>Stage</th><th class="r">Our price</th><th class="r">Sell price</th><th class="r">Costs</th><th class="r">Projected</th><th class="r">Close</th></tr></thead>
+        <tbody id="rows"></tbody>
+        <tfoot id="foot"></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.dl{background:var(--soft);border-top:1px solid var(--line)}
+.dl h2{font-size:26px;font-weight:700;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:19px;font-weight:700}
+.card .cs{font-size:14px;color:var(--mute);margin-top:4px}
+.card .pf{display:flex;justify-content:space-between;align-items:baseline;border-block:1px solid var(--line);padding:10px 0}
+.card .pf b{font-family:"Inter Tight";font-size:26px;color:var(--em)}
+.card .pf span{font-size:13px;color:var(--mute);text-align:right}
+.warn{color:var(--red);font-weight:600}
+.card .sp{font-size:14px}
+.card .nt{font-size:14.5px;color:var(--mute);margin:0;white-space:pre-line;flex:1}
+.ca{display:flex;gap:8px;flex-wrap:wrap}
+.ib{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;cursor:pointer}
+.ib:hover{border-color:var(--ink)}
+.ib.del{color:var(--red)}
+.fine{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dl">
+  <div class="wrap">
+    <h2>Deal notes</h2>
+    <div class="cards" id="cards"></div>
+    <p class="fine">Sell prices and costs marked "est." are planning numbers until sold comps confirm them. Novation costs assume about 6% agent and 2% closing. Edits made here save in this browser only.</p>
+  </div>
+</section>
+
+<style>
+.dlg{border:0;border-radius:14px;padding:0;width:min(640px,calc(100vw - 24px));background:var(--card);color:var(--ink)}
+.dlg::backdrop{background:rgba(5,14,11,.6)}
+.dlg form{padding:24px;display:grid;gap:14px}
+.dlg h2{font-size:24px;font-weight:700}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{min-height:90px;resize:vertical}
+.calc{background:var(--soft);border-radius:8px;padding:12px;font-size:15px;font-weight:600}
+.fb{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.b2{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.b2.pri{background:var(--band);color:#fff;border-color:var(--band)}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog class="dlg" id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="fTitle">Edit deal</h2>
+    <label>Address<input id="fAddr" required></label>
+    <div class="row"><label>City, state<input id="fCity"></label><label>Seller<input id="fSeller"></label></div>
+    <div class="row"><label>Stage<select id="fStage"></select></label><label>Exit<select id="fExit"><option>Assignment</option><option>Novation</option><option>Double close</option><option>Creative</option></select></label></div>
+    <div class="row"><label>Our contract price ($)<input id="fBuy" type="number" min="0" step="500" inputmode="numeric"></label><label id="lSell">Sell price ($)<input id="fSell" type="number" min="0" step="500" inputmode="numeric"></label></div>
+    <div class="row"><label>Costs to close ($)<input id="fCost" type="number" min="0" step="100" inputmode="numeric"></label><label>Target close<input id="fClose" type="date"></label></div>
+    <label>Property details<input id="fSpec"></label>
+    <label>Notes<textarea id="fNotes"></textarea></label>
+    <div class="calc" id="fCalc"></div>
+    <div class="fb"><button class="b2" type="button" id="cancelBtn">Cancel</button><button class="b2 pri" type="submit">Save deal</button></div>
+  </form>
+</dialog>
+
+<script>
+{
+const STAGES=["Negotiating","Under contract","Buyer found","Closing","Paid"];
+const COLS=["#3cc896","#b08a4e","#7fb3a0","#d8c08f","#5aa0d8","#e07a5f"];
+const SEED=[
+ {id:"buffalo",addr:"548 Marilla St",city:"Buffalo, NY 14220",seller:"Bob",stage:0,exit:"Assignment",buy:140000,sell:160000,cost:0,close:"2027-02-10",est:true,spec:"3 bd / 1 ba, 900–980 sqft, roof 2018",notes:"Getting it under contract Dec 12 at $140K. Cash, 60-day close.\nFee assumes a $160K end buyer ($20K floor). Seller was behind on payments; his realtor friend's listing ended Dec 11."},
+ {id:"walsenburg",addr:"65 Rocky Mountain Dr",city:"Walsenburg, CO 81089",seller:"Carolyn",stage:0,exit:"Novation",buy:60000,sell:100000,cost:8000,close:"",est:true,spec:"Gutted, 1,780 sqft, 3/4 acre gated community",notes:"Getting it for $60K. Metal roof 2018, solid foundation, electrical and water hooked up, septic in.\nSell price is an est. as-is retail number. She has a ~$23.7K mortgage to pay off from her side."},
+ {id:"malvern",addr:"333 Shirley Dr",city:"Malvern, AR 72104",seller:"Debra Harris",stage:0,exit:"Novation",buy:40000,sell:90000,cost:7200,close:"",est:true,spec:"Mobile home (per records), 1980, 3 bd / 2 ba, 1,734 sqft, 2.8 acres",notes:"Getting it for around $40K. Sell price uses the $90K estimated value.\nNo mortgage. Roof 3 yrs, water heater 2 yrs. Rent est. ~$1,000/mo."}
+];
+const KEY="kadar-deals-v2";
+let deals;
+try{deals=JSON.parse(localStorage.getItem(KEY))}catch(e){deals=null}
+const getRemoved=()=>{try{return JSON.parse(localStorage.getItem(KEY+"-removed"))||[]}catch(e){return[]}};
+if(!Array.isArray(deals))deals=SEED.map(d=>({...d}));
+else{const rm=getRemoved();SEED.forEach(d=>{if(!deals.some(x=>x.id===d.id)&&!rm.includes(d.id))deals.push({...d})})}
+const markRemoved=id=>{try{const r=getRemoved();if(!r.includes(id))r.push(id);localStorage.setItem(KEY+"-removed",JSON.stringify(r))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(deals))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const money=n=>(n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString("en-US");
+const profit=d=>(+d.sell||0)-(+d.buy||0)-(+d.cost||0);
+const fmtDate=s=>{if(!s)return"TBD";const[y,m,dd]=s.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
+const today=new Date();
+$("asof").textContent="Deal portfolio · as of "+today.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+
+function render(){
+ const total=deals.reduce((a,d)=>a+profit(d),0);
+ const fees=deals.filter(d=>d.exit!=="Novation").reduce((a,d)=>a+profit(d),0);
+ const nov=deals.filter(d=>d.exit==="Novation").reduce((a,d)=>a+profit(d),0);
+ const signed=deals.filter(d=>d.stage>=1).reduce((a,d)=>a+profit(d),0);
+ const paid=deals.filter(d=>d.stage===4).reduce((a,d)=>a+profit(d),0);
+ $("total").textContent=money(total);
+ $("chg").textContent=`Across ${deals.length} deal${deals.length===1?"":"s"} · ${money(paid)} paid to date`;
+ $("subs").innerHTML=[[money(fees),"Assignment fees"],[money(nov),"Novation profit"],[money(signed),"Under contract or later"]].map(([v,l])=>`<div><b class="num">${v}</b><span>${l}</span></div>`).join("");
+ const pos=deals.map((d,i)=>({d,p:Math.max(0,profit(d)),c:COLS[i%COLS.length]})).sort((a,b)=>b.p-a.p);
+ const sum=pos.reduce((a,x)=>a+x.p,0)||1;
+ $("stack").innerHTML=pos.map(x=>`<i style="width:${x.p/sum*100}%;background:${x.c}"></i>`).join("");
+ $("leg").innerHTML=pos.map(x=>`<li><span class="sw" style="background:${x.c}"></span><span class="a">${esc(x.d.addr)}<small>${esc(x.d.exit)}</small></span><span class="v num">${money(profit(x.d))}</span><span class="p num">${Math.round(x.p/sum*100)}%</span></li>`).join("")||`<li><span></span><span class="a">No deals yet</span></li>`;
+ $("rows").innerHTML=deals.map(d=>{
+  const p=profit(d);
+  return `<tr data-id="${esc(d.id)}" tabindex="0"><td><span class="ad">${esc(d.addr)}</span><span class="ct">${esc(d.city)}</span></td><td class="hide"><span class="pill ${d.exit==="Novation"?"nov":"asg"}">${esc(d.exit)}</span></td><td class="hide"><span class="stg">${STAGES[d.stage]}</span><div class="seg">${STAGES.map((_,i)=>`<i class="${i<=d.stage?"on":""}"></i>`).join("")}</div></td><td class="r num hide">${money(+d.buy||0)}</td><td class="r num hide">${money(+d.sell||0)}${d.est?" <small>est.</small>":""}</td><td class="r num hide">${money(+d.cost||0)}</td><td class="r num pr">${money(p)}</td><td class="r num hide">${fmtDate(d.close)}</td></tr>`;
+ }).join("")||`<tr><td colspan="8">No deals yet. Use + Add deal.</td></tr>`;
+ $("foot").innerHTML=`<tr><td>Total</td><td class="hide"></td><td class="hide"></td><td class="r num hide">${money(deals.reduce((a,d)=>a+(+d.buy||0),0))}</td><td class="r num hide">${money(deals.reduce((a,d)=>a+(+d.sell||0),0))}</td><td class="r num hide">${money(deals.reduce((a,d)=>a+(+d.cost||0),0))}</td><td class="r num pr">${money(total)}</td><td class="hide"></td></tr>`;
+ $("cards").innerHTML=deals.map(d=>{
+  const p=profit(d),low=d.exit==="Assignment"&&p<20000;
+  return `<article class="card"><div><h3>${esc(d.addr)}</h3><div class="cs">${esc(d.city)}${d.seller?" · Seller: "+esc(d.seller):""}</div></div>
+  <div class="pf"><b class="num">${money(p)}</b><span>${d.exit==="Novation"?"Projected profit":"Projected fee"}<br>${STAGES[d.stage]}${low?` · <span class="warn">under $20K floor</span>`:""}</span></div>
+  ${d.spec?`<div class="sp">${esc(d.spec)}</div>`:""}
+  <p class="nt">${esc(d.notes)}</p>
+  <div class="ca"><button class="ib" type="button" data-edit="${esc(d.id)}">Edit</button>${d.stage<4?`<button class="ib" type="button" data-next="${esc(d.id)}">Move to ${STAGES[d.stage+1]}</button>`:""}<button class="ib del" type="button" data-del="${esc(d.id)}">Remove</button></div></article>`;
+ }).join("");
+}
+
+let editing=null;
+$("fStage").innerHTML=STAGES.map((s,i)=>`<option value="${i}">${s}</option>`).join("");
+function updCalc(){
+ const p=(+$("fSell").value||0)-(+$("fBuy").value||0)-(+$("fCost").value||0);
+ const nv=$("fExit").value==="Novation";
+ $("fCalc").textContent=`${nv?"Projected profit":"Projected fee"}: ${money(p)}`;
+ $("lSell").firstChild.textContent=nv?"Retail sale price ($)":"End buyer price ($)";
+}
+function openForm(d){
+ editing=d?d.id:null;
+ $("fTitle").textContent=d?"Edit deal":"Add a deal";
+ const v=d||{addr:"",city:"",seller:"",stage:0,exit:"Assignment",buy:"",sell:"",cost:"",close:"",spec:"",notes:""};
+ $("fAddr").value=v.addr;$("fCity").value=v.city;$("fSeller").value=v.seller;$("fStage").value=v.stage;$("fExit").value=v.exit;
+ $("fBuy").value=v.buy;$("fSell").value=v.sell;$("fCost").value=v.cost;$("fClose").value=v.close;$("fSpec").value=v.spec;$("fNotes").value=v.notes;
+ updCalc();
+ try{$("dlg").showModal()}catch(e){$("dlg").setAttribute("open","")}
+}
+["fBuy","fSell","fCost","fExit"].forEach(id=>$(id).addEventListener("input",updCalc));
+$("cancelBtn").addEventListener("click",()=>$("dlg").close());
+$("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const rec={addr:$("fAddr").value.trim(),city:$("fCity").value.trim(),seller:$("fSeller").value.trim(),stage:+$("fStage").value,exit:$("fExit").value,buy:+$("fBuy").value||0,sell:+$("fSell").value||0,cost:+$("fCost").value||0,close:$("fClose").value,spec:$("fSpec").value.trim(),notes:$("fNotes").value.trim()};
+ if(!rec.addr)return;
+ if(editing){const i=deals.findIndex(d=>d.id===editing);if(i>-1)deals[i]={...deals[i],...rec,est:false}}
+ else deals.push({id:"d"+Date.now(),est:false,...rec});
+ save();render();$("dlg").close();
+});
+let pendingDel=null,delTimer=null;
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,tr[data-id]");if(!t)return;
+ if(t.dataset.id||t.dataset.edit){const d=deals.find(x=>x.id===(t.dataset.id||t.dataset.edit));if(d)openForm(d)}
+ else if(t.dataset.next){const d=deals.find(x=>x.id===t.dataset.next);if(d&&d.stage<4){d.stage++;save();render()}}
+ else if(t.dataset.del){
+  if(pendingDel===t.dataset.del){markRemoved(pendingDel);deals=deals.filter(x=>x.id!==pendingDel);pendingDel=null;save();render()}
+  else{pendingDel=t.dataset.del;t.textContent="Tap again to remove";clearTimeout(delTimer);delTimer=setTimeout(()=>{pendingDel=null;render()},3000)}
+ }
+});
+document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest("tr[data-id]");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const d=deals.find(x=>x.id===t.dataset.id);if(d)openForm(d)}});
+$("addBtn").addEventListener("click",()=>openForm(null));
+let resetArm=false;
+$("resetBtn").addEventListener("click",e=>{
+ if(!resetArm){resetArm=true;e.target.textContent="Tap again to reset";setTimeout(()=>{resetArm=false;e.target.textContent="Reset"},3000);return}
+ deals=SEED.map(d=>({...d}));try{localStorage.removeItem(KEY+"-removed")}catch(e){}resetArm=false;e.target.textContent="Reset";save();render();
+});
+render();
+}
+</script>
+</body>
+</html>
